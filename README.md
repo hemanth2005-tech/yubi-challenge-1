@@ -5,37 +5,17 @@ Deterministic, high-throughput fixed-income pricing and risk engine supporting s
 ## One-Command Execution
 
 **Local (Python 3.12+):**
-```bash
-make run
-python -m pytest -v && python -m src.cli
-docker build -t yubi-bond-engine . && docker run --rm yubi-bond-engine
-python -m uvicorn src.api:app --host 0.0.0.0 --port 8000
-[CLI / FastAPI]
-      |
-      v
-[instruments.py] ---> [calendar.py] ---> [schedule.py] ---> [daycount.py]
-                                               |
-                                               v
-                      [curves.py] -------> [pricing.py] <---> [risk.py]
-                                               |
-                                               v
-                                           [batch.py] (Vectorized NumPy 100k+ kernel)
-@'
-# Yubi Engineering Campus Challenge — Problem 1: High-Precision Bond Pricing Engine
 
-Deterministic, high-throughput fixed-income pricing and risk engine supporting standard term-sheet conventions, zero-curve discounting, safeguarded YTM solving, analytical risk/elasticity metrics, and vectorized 100k+ bond batch pricing.
-
-## One-Command Execution
-
-Local (Python 3.12+):
     make run
     # or without make:
     python -m pytest -v && python -m src.cli
 
-Docker (pinned Python 3.12.8):
+**Docker (pinned Python 3.12.8):**
+
     docker build -t yubi-bond-engine . && docker run --rm yubi-bond-engine
 
-Optional REST API:
+**Optional REST API:**
+
     python -m uvicorn src.api:app --host 0.0.0.0 --port 8000
 
 ## Architecture Flow
