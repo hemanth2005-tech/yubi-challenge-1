@@ -1,7 +1,7 @@
-﻿**Submission Header:** Problem 1 – High-Precision Bond Pricing Engine
-**Candidate Name:** Hemanth Sai J
-**Institution & Roll Identifier:** VIT-AP University | 23BCE9266
-**GitHub Repository Link:** https://github.com/hemanth2005-tech/yubi-challenge-1
+﻿**Submission Header:** Problem 1 – High-Precision Bond Pricing Engine<br>
+**Candidate Name:** Hemanth Sai J<br>
+**Institution & Roll Identifier:** VIT-AP University | 23BCE9266<br>
+**GitHub Repository Link:** https://github.com/hemanth2005-tech/yubi-challenge-1<br>
 **Target Commit Hash:** Submitted HEAD commit SHA (see submission form)
 
 ## 1. Problem Definition
