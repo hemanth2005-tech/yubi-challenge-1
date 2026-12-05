@@ -37,11 +37,11 @@ Verified via 17 automated tests (unit, Hypothesis property-based, and 100k stres
 - **Edge Cases:** Negative yields ($y > -m$), maturity before settlement, leap-day schedules (`2024-02-29`), maturity on holidays, and short/long first stubs.
 
 ## 6. Empirical Benchmarks & Performance Metrics
-*Environment:* Python 3.14.6, NumPy 2.5.5, Windows AMD64 (Docker container pinned to `python:3.12.8-slim`).
+*Environment:* Docker (`python:3.12.8-slim`), NumPy 2.1.3, Linux x86_64.
 *Workload:* 100,000 randomized bonds (1–15y maturities, annual/semi/quarterly, yields $-2\%$ to $+18\%$) and 500 single-bond full-convention pricing + risk calls.
-- **100k Batch Runtime:** `0.1902 s`
-- **Batch Throughput:** `525,733.1 bonds/sec` (zero NaNs/Infs)
-- **Single-Bond Latency:** `p50 = 135.80 µs`, `p95 = 143.01 µs`, `p99 = 154.23 µs`
+- **100k Batch Runtime:** `0.1292 s`
+- **Batch Throughput:** `773,926.3 bonds/sec` (zero NaNs/Infs)
+- **Single-Bond Latency:** `p50 = 149.18 µs`, `p95 = 281.48 µs`, `p99 = 424.04 µs`
 
 ## 7. Trade-Off Analysis & Scalability Limits
 - **Trade-Off:** The `(N, K)` dense matrix wastes memory when a few 30-year monthly bonds ($K=360$) are batched with 1-year bonds, trading memory for branchless SIMD speed.
@@ -51,6 +51,7 @@ Verified via 17 automated tests (unit, Hypothesis property-based, and 100k stres
 ## 8. AI Assistance Audit Log (Mandatory)
 - **Tools Used:** Gemini (architecture, modular Python implementation, test scaffolding).
 - **Bug Caught & Fixed:** The AI-generated YTM solver initialized the lower bracket at `low = -m + 1e-6`. During Hypothesis property testing on a 12-year quarterly bond ($m=4, mt=48$), evaluating `(1 + y/m)**(-48)` overflowed IEEE-754 `float64` (`OverflowError`). *Fix:* Changed initial lower bound to `-0.25` with dynamic downward expansion and guarded `f_and_df` against `OverflowError` (treating overflow as $+\infty$, confirming a valid lower bracket).
+
 
 
 
