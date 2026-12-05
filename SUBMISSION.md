@@ -52,3 +52,4 @@ Verified via 17 automated tests (unit, Hypothesis property-based, and 100k stres
 - **Tools Used:** Gemini (architecture, modular Python implementation, test scaffolding).
 - **Bug Caught & Fixed:** The AI-generated YTM solver initialized the lower bracket at `low = -m + 1e-6`. During Hypothesis property testing on a 12-year quarterly bond ($m=4, mt=48$), evaluating `(1 + y/m)**(-48)` overflowed IEEE-754 `float64` (`OverflowError`). *Fix:* Changed initial lower bound to `-0.25` with dynamic downward expansion and guarded `f_and_df` against `OverflowError` (treating overflow as $+\infty$, confirming a valid lower bracket).
 
+
